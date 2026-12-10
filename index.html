@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スマホナオッタ｜三鷹・西東京の出張iPhone修理</title>
+<meta name="claude:search" content="三鷹市上連雀を拠点とした出張iPhone修理サービス。フロントパネル交換・バッテリー交換・電源不良相談に対応。月火の夜間・土日対応の出張修理店スマホナオッタ。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #dbeafe;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --font: 'Noto Sans JP', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-dark: #60a5fa;
+    --primary-light: #1e3a5f;
+    --border: #334155;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --bg-card: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-dark: #60a5fa;
+  --primary-light: #1e3a5f;
+  --border: #334155;
+  color-scheme: dark;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  padding-bottom: 72px;
+}
+img { max-width: 100%; }
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; max-width: 900px; margin: 0 auto;
+}
+.logo { font-size: 1.25rem; font-weight: 900; color: var(--primary); text-decoration: none; letter-spacing: -0.02em; }
+nav { display: flex; gap: 20px; align-items: center; }
+nav a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+nav a:hover { color: var(--primary); }
+.nav-cta { background: var(--primary); color: #fff !important; padding: 8px 18px; border-radius: 8px; font-weight: 700; }
+.nav-cta:hover { background: var(--primary-dark); }
+@media (max-width: 700px) { nav a:not(.nav-cta) { display: none; } }
+
+.hero {
+  padding: 60px 20px 50px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg) 60%);
+}
+.hero h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 900; line-height: 1.3; text-wrap: balance; margin-bottom: 16px; }
+.hero h1 em { font-style: normal; color: var(--primary); }
+.hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 520px; margin: 0 auto 28px; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
+.hero-badges span { background: var(--bg-card); border: 1px solid var(--border); padding: 6px 16px; border-radius: 100px; font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--primary); color: #fff; padding: 16px 36px; border-radius: 12px;
+  font-size: 1.1rem; font-weight: 700; text-decoration: none;
+  transition: transform 0.15s, background 0.2s;
+}
+.hero-cta:hover { background: var(--primary-dark); transform: translateY(-2px); }
+.trust-row { display: flex; justify-content: center; gap: 40px; margin-top: 36px; flex-wrap: wrap; }
+.trust-item { text-align: center; }
+.trust-item .num { font-size: 1.6rem; font-weight: 900; color: var(--primary); }
+.trust-item .label { font-size: 0.8rem; color: var(--text-muted); }
+
+section { padding: 64px 0; }
+.section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--primary); margin-bottom: 8px; text-align: center; }
+.section-title { font-size: clamp(1.4rem, 3.5vw, 1.8rem); font-weight: 900; text-align: center; margin-bottom: 40px; text-wrap: balance; }
+
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.service-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 28px 24px; text-align: center; transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none; color: inherit; display: block; cursor: pointer;
+}
+.service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+.service-icon { width: 56px; height: 56px; background: var(--primary-light); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 1.6rem; }
+.service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+.service-card p { font-size: 0.9rem; color: var(--text-muted); }
+.service-card .link-hint { font-size: 0.8rem; color: var(--primary); font-weight: 700; margin-top: 10px; }
+
+.consult-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 500px; margin: 20px auto 0; }
+@media (max-width: 500px) { .consult-cards { grid-template-columns: 1fr; } }
+.consult-card { background: var(--bg-card); border: 2px dashed var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+.consult-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+.consult-card p { font-size: 0.8rem; color: var(--text-muted); }
+.consult-card .free { display: inline-block; margin-top: 8px; background: var(--success); color: #fff; font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 100px; }
+
+.table-wrap { overflow-x: auto; }
+.price-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+.price-table thead th { background: var(--primary); color: #fff; padding: 14px 16px; font-size: 0.9rem; font-weight: 700; text-align: left; }
+.price-table tbody td { padding: 14px 16px; font-size: 0.9rem; border-bottom: 1px solid var(--border); }
+.price-table tbody tr:last-child td { border-bottom: none; }
+.price-table tbody tr:hover { background: var(--primary-light); }
+.price-tag { font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+.price-note { text-align: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-muted); }
+
+.flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; counter-reset: step; }
+.flow-step { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; position: relative; counter-increment: step; }
+.flow-step::before { content: counter(step); position: absolute; top: -14px; left: 20px; width: 28px; height: 28px; background: var(--primary); color: #fff; font-size: 0.8rem; font-weight: 900; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.flow-step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; margin-top: 4px; }
+.flow-step p { font-size: 0.85rem; color: var(--text-muted); }
+
+.area-info { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; }
+.area-info h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+.area-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.area-tags span { background: var(--primary-light); color: var(--primary); padding: 6px 14px; border-radius: 100px; font-size: 0.85rem; font-weight: 500; }
+
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 600px; margin: 0 auto; }
+@media (max-width: 500px) { .hours-grid { grid-template-columns: 1fr; } }
+.hours-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; text-align: center; }
+.hours-card .day { font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+.hours-card .time { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+.hours-card .note { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Calendar */
+.booking-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 28px; max-width: 700px; margin: 0 auto; }
+.calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.calendar-header h3 { font-size: 1.1rem; font-weight: 700; }
+.cal-nav { background: none; border: 1px solid var(--border); border-radius: 8px; width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer; color: var(--text); display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+.cal-nav:hover { background: var(--primary-light); }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin-bottom: 24px; }
+.cal-dow { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); padding: 8px 0; }
+.cal-day {
+  padding: 10px 4px; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+  cursor: default; color: var(--text-muted); background: transparent;
+  border: 2px solid transparent; transition: all 0.15s;
+}
+.cal-day.available { cursor: pointer; color: var(--text); background: var(--primary-light); font-weight: 700; }
+.cal-day.available:hover { border-color: var(--primary); }
+.cal-day.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+.cal-day.today { box-shadow: inset 0 0 0 1px var(--accent); }
+
+.slots-area { margin-bottom: 24px; }
+.slots-label { font-size: 0.95rem; font-weight: 700; margin-bottom: 12px; }
+.slots-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.slot-btn {
+  padding: 10px 20px; border: 2px solid var(--border); border-radius: 10px;
+  background: var(--bg); color: var(--text); font-size: 0.9rem; font-weight: 700;
+  font-family: var(--font); cursor: pointer; transition: all 0.15s;
+}
+.slot-btn:hover { border-color: var(--primary); color: var(--primary); }
+.slot-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+.no-slots { font-size: 0.9rem; color: var(--text-muted); padding: 12px 0; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+.form-group label .req { color: #ef4444; font-size: 0.75rem; margin-left: 4px; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px;
+  font-size: 1rem; font-family: var(--font); background: var(--bg); color: var(--text); transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+.submit-btn {
+  display: block; width: 100%; padding: 16px; background: var(--primary); color: #fff;
+  border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 700; font-family: var(--font);
+  cursor: pointer; transition: background 0.2s, transform 0.15s;
+}
+.submit-btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.selected-info { background: var(--primary-light); border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 0.9rem; }
+.selected-info strong { color: var(--primary); }
+
+.faq-list { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.faq-q { padding: 18px 20px; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; }
+.faq-q::after { content: '+'; font-size: 1.3rem; color: var(--primary); transition: transform 0.2s; flex-shrink: 0; margin-left: 12px; }
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+.faq-a-inner { padding: 0 20px 18px; font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; }
+
+footer { background: var(--bg-card); border-top: 1px solid var(--border); padding: 40px 20px; text-align: center; }
+footer .brand { font-size: 1.1rem; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+footer .sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; }
+footer .copy { font-size: 0.75rem; color: var(--text-muted); }
+
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
+  background: var(--bg-card); border-top: 1px solid var(--border);
+  padding: 10px 20px; display: flex; gap: 10px; justify-content: center;
+}
+.bottom-bar a { flex: 1; max-width: 220px; text-align: center; padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; text-decoration: none; transition: transform 0.15s; }
+.bottom-bar a:hover { transform: translateY(-1px); }
+.bottom-bar .btn-primary { background: var(--primary); color: #fff; }
+.bottom-bar .btn-outline { border: 2px solid var(--primary); color: var(--primary); }
+
+.cal-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 0.75rem; color: var(--text-muted); align-items: center; }
+.cal-legend-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#top" class="logo">スマホナオッタ</a>
+    <nav>
+      <a href="#service">サービス</a>
+      <a href="#price">料金</a>
+      <a href="#flow">流れ</a>
+      <a href="#faq">FAQ</a>
+      <a href="#book" class="nav-cta">予約する</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="container">
+    <h1>あなたの街まで、<br><em>修理に行きます。</em></h1>
+    <p>三鷹市を拠点にしたiPhone出張修理専門店。ご自宅やお近くまでお伺いし、その場で修理いたします。</p>
+    <div class="hero-badges">
+      <span>出張費無料</span>
+      <span>即日修理</span>
+      <span>月火の夜・土日対応</span>
+      <span>データそのまま</span>
+    </div>
+    <a href="#book" class="hero-cta">出張修理を予約する →</a>
+    <div class="trust-row">
+      <div class="trust-item">
+        <div class="num">¥0</div>
+        <div class="label">出張費</div>
+      </div>
+      <div class="trust-item">
+        <div class="num">1ヶ月</div>
+        <div class="label">修理保証</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="service">
+  <div class="container">
+    <div class="section-label">Service</div>
+    <h2 class="section-title">対応サービス</h2>
+    <div class="services-grid">
+      <a href="#price-panel" class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>フロントパネル交換</h3>
+        <p>画面割れ・タッチ不良・液晶表示異常をその場で修理。データはそのまま。</p>
+        <div class="link-hint">料金を見る →</div>
+      </a>
+      <a href="#price-battery" class="service-card">
+        <div class="service-icon">🔋</div>
+        <h3>バッテリー交換</h3>
+        <p>充電の持ちが悪い・膨張・急に電源が落ちる症状に対応。</p>
+        <div class="link-hint">料金を見る →</div>
+      </a>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>電源不良の相談</h3>
+        <p>電源が入らない・充電できない・再起動を繰り返すなどのトラブルを診断。</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💬</div>
+        <h3>修理相談</h3>
+        <p>症状がよくわからない場合もお気軽に。まずは状態を確認し、最適な修理をご提案。</p>
+      </div>
+    </div>
+    <div class="consult-cards">
+      <div class="consult-card">
+        <h4>電源不良の相談</h4>
+        <p>電源トラブルの原因を出張先で無料診断</p>
+        <span class="free">相談無料</span>
+      </div>
+      <div class="consult-card">
+        <h4>修理相談</h4>
+        <p>症状を見てお見積もり・修理方法をご案内</p>
+        <span class="free">相談無料</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price" style="background: var(--bg-card);">
+  <div class="container">
+    <div class="section-label">Price</div>
+    <h2 class="section-title">修理料金</h2>
+    <p class="price-note" style="margin-bottom: 24px;">すべて税込・出張費無料・部品代込みの総額表示です</p>
+
+    <h3 id="price-panel" style="font-size:1rem; font-weight:700; margin-bottom:12px;">フロントパネル交換</h3>
+    <div class="table-wrap">
+    <table class="price-table">
+      <thead><tr><th>機種</th><th>料金（税込）</th></tr></thead>
+      <tbody>
+        <tr><td>iPhone SE（第2・第3世代）</td><td class="price-tag">¥6,980</td></tr>
+        <tr><td>iPhone 8 / 7</td><td class="price-tag">¥6,980</td></tr>
+        <tr><td>iPhone 11</td><td class="price-tag">¥8,480</td></tr>
+        <tr><td>iPhone 12 / 12 mini</td><td class="price-tag">¥9,480</td></tr>
+        <tr><td>iPhone 12 Pro / Pro Max</td><td class="price-tag">¥10,480</td></tr>
+        <tr><td>iPhone 13 / 13 mini</td><td class="price-tag">¥10,480</td></tr>
+        <tr><td>iPhone 13 Pro / Pro Max</td><td class="price-tag">¥11,980</td></tr>
+        <tr><td>iPhone 14</td><td class="price-tag">¥11,980</td></tr>
+        <tr><td>iPhone 14 Pro / Pro Max</td><td class="price-tag">¥13,980</td></tr>
+        <tr><td>iPhone 15</td><td class="price-tag">¥13,980</td></tr>
+        <tr><td>iPhone 15 Pro / Pro Max</td><td class="price-tag">¥15,980</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3 id="price-battery" style="font-size:1rem; font-weight:700; margin: 32px 0 12px;">バッテリー交換</h3>
+    <div class="table-wrap">
+    <table class="price-table">
+      <thead><tr><th>機種</th><th>料金（税込）</th></tr></thead>
+      <tbody>
+        <tr><td>iPhone SE（第2・第3世代）</td><td class="price-tag">¥5,980</td></tr>
+        <tr><td>iPhone 8 / 7</td><td class="price-tag">¥5,980</td></tr>
+        <tr><td>iPhone 11</td><td class="price-tag">¥6,980</td></tr>
+        <tr><td>iPhone 12 / 12 mini</td><td class="price-tag">¥7,480</td></tr>
+        <tr><td>iPhone 12 Pro / Pro Max</td><td class="price-tag">¥7,480</td></tr>
+        <tr><td>iPhone 13 / 13 mini</td><td class="price-tag">¥7,980</td></tr>
+        <tr><td>iPhone 13 Pro / Pro Max</td><td class="price-tag">¥7,980</td></tr>
+        <tr><td>iPhone 14</td><td class="price-tag">¥8,480</td></tr>
+        <tr><td>iPhone 14 Pro / Pro Max</td><td class="price-tag">¥8,480</td></tr>
+        <tr><td>iPhone 15</td><td class="price-tag">¥8,980</td></tr>
+        <tr><td>iPhone 15 Pro / Pro Max</td><td class="price-tag">¥9,480</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="price-note">※ 修理できなかった場合、作業費はいただきません</p>
+    <p class="price-note">※ お支払い：現金 または PayPay（現地払い）</p>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="container">
+    <div class="section-label">Flow</div>
+    <h2 class="section-title">ご利用の流れ</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <h4>予約</h4>
+        <p>このページのカレンダーからご希望の日時を選んで予約。</p>
+      </div>
+      <div class="flow-step">
+        <h4>日程確認</h4>
+        <p>ご連絡先に折り返し、日時と場所を確定します。</p>
+      </div>
+      <div class="flow-step">
+        <h4>出張・修理</h4>
+        <p>ご指定の場所にお伺いし、その場で修理いたします。</p>
+      </div>
+      <div class="flow-step">
+        <h4>動作確認・お支払い</h4>
+        <p>修理後の動作を一緒に確認。現金またはPayPayでお支払い。1ヶ月保証付き。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="area" style="background: var(--bg-card);">
+  <div class="container">
+    <div class="section-label">Area</div>
+    <h2 class="section-title">対応エリア</h2>
+    <div class="area-info">
+      <h3>三鷹市上連雀を拠点に約40分圏内</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">出張費は無料です。下記エリア以外もお気軽にご相談ください。</p>
+      <div class="area-tags">
+        <span>三鷹市</span>
+        <span>武蔵野市</span>
+        <span>西東京市</span>
+        <span>小金井市</span>
+        <span>調布市</span>
+        <span>小平市</span>
+        <span>杉並区</span>
+        <span>練馬区</span>
+        <span>府中市</span>
+        <span>国分寺市</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="container">
+    <div class="section-label">Hours</div>
+    <h2 class="section-title">対応時間</h2>
+    <div class="hours-grid">
+      <div class="hours-card">
+        <div class="day">月曜・火曜</div>
+        <div class="time">19:00 – 23:00</div>
+        <div class="note">お仕事帰りの夜間に対応</div>
+      </div>
+      <div class="hours-card">
+        <div class="day">土曜・日曜</div>
+        <div class="time">8:00 – 24:00</div>
+        <div class="note">朝から深夜まで対応</div>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:16px;">※ 水・木・金・祝日は休業</p>
+  </div>
+</section>
+
+<section id="book" style="background: var(--bg-card);">
+  <div class="container">
+    <div class="section-label">Reservation</div>
+    <h2 class="section-title">出張修理を予約する</h2>
+    <div class="booking-section">
+
+      <div class="calendar-header">
+        <button class="cal-nav" id="calPrev" aria-label="前月">‹</button>
+        <h3 id="calMonth"></h3>
+        <button class="cal-nav" id="calNext" aria-label="翌月">›</button>
+      </div>
+      <div class="calendar-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><span class="cal-legend-dot" style="background:var(--primary-light);"></span>予約可能</span>
+        <span><span class="cal-legend-dot" style="background:var(--border);"></span>休業日</span>
+      </div>
+
+      <div class="slots-area" id="slotsArea" style="display:none; margin-top: 24px;">
+        <div class="slots-label" id="slotsLabel"></div>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+
+      <div class="selected-info" id="selectedInfo" style="display:none; margin-top: 20px;"></div>
+
+      <form id="bookingForm" style="margin-top: 24px;">
+        <div class="form-group">
+          <label for="fname">お名前<span class="req">必須</span></label>
+          <input type="text" id="fname" required placeholder="山田 太郎">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">電話番号<span class="req">必須</span></label>
+            <input type="tel" id="phone" required placeholder="090-1234-5678">
+          </div>
+          <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" placeholder="example@mail.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="device">修理する端末<span class="req">必須</span></label>
+          <select id="device" required>
+            <option value="">選択してください</option>
+            <option>iPhone SE（第2・第3世代）</option>
+            <option>iPhone 7 / 8</option>
+            <option>iPhone 11</option>
+            <option>iPhone 12 / 12 mini</option>
+            <option>iPhone 12 Pro / Pro Max</option>
+            <option>iPhone 13 / 13 mini</option>
+            <option>iPhone 13 Pro / Pro Max</option>
+            <option>iPhone 14</option>
+            <option>iPhone 14 Pro / Pro Max</option>
+            <option>iPhone 15</option>
+            <option>iPhone 15 Pro / Pro Max</option>
+            <option>その他（備考欄にご記入ください）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="repair">修理内容<span class="req">必須</span></label>
+          <select id="repair" required>
+            <option value="">選択してください</option>
+            <option>フロントパネル交換</option>
+            <option>バッテリー交換</option>
+            <option>電源不良の相談</option>
+            <option>修理相談（症状がわからない）</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="address">出張先のご住所<span class="req">必須</span></label>
+          <input type="text" id="address" required placeholder="三鷹市○○町1-2-3">
+        </div>
+        <div class="form-group">
+          <label for="payment">お支払い方法<span class="req">必須</span></label>
+          <select id="payment" required>
+            <option value="">選択してください</option>
+            <option>現金</option>
+            <option>PayPay</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="notes">備考・症状の詳細</label>
+          <textarea id="notes" placeholder="症状や気になることがあればご記入ください"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn" disabled>日時を選んでから予約する</button>
+      </form>
+
+      <div id="formResult" style="display:none; margin-top: 20px; padding: 20px; background: var(--primary-light); border-radius: 10px; text-align: center;">
+        <p style="font-weight: 700; font-size: 1.1rem; margin-bottom: 8px;">ご予約ありがとうございます</p>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">内容を確認後、折り返しご連絡いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">よくある質問</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">修理にかかる時間はどのくらいですか？</div>
+        <div class="faq-a"><div class="faq-a-inner">修理内容や端末の状態によりますが、フロントパネル交換・バッテリー交換ともに数時間程度で完了します。事前に目安をお伝えします。</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">データは消えませんか？</div>
+        <div class="faq-a"><div class="faq-a-inner">基本的にデータはそのまま残ります。万が一のリスクがある場合は、修理前にご説明し、ご了承いただいてから作業を行います。</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">修理できなかった場合はどうなりますか？</div>
+        <div class="faq-a"><div class="faq-a-inner">修理ができなかった場合、作業費はいただきません。出張費も無料のため、ご負担は一切ありません。</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">保証はありますか？</div>
+        <div class="faq-a"><div class="faq-a-inner">修理後1ヶ月間の保証がつきます。保証期間内に同一箇所に不具合が発生した場合は、無償で再修理いたします。</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">支払い方法は何がありますか？</div>
+        <div class="faq-a"><div class="faq-a-inner">現金またはPayPayに対応しています。修理完了後、その場でお支払いいただけます。</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">対応していない曜日はありますか？</div>
+        <div class="faq-a"><div class="faq-a-inner">水曜・木曜・金曜・祝日は休業しています。月曜・火曜は19:00〜23:00、土曜・日曜は8:00〜24:00で対応しています。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">スマホナオッタ</div>
+  <div class="sub">三鷹市拠点のiPhone出張修理専門 ・ 出張費無料 ・ 月火夜間＆土日対応</div>
+  <div class="copy">&copy; 2026 スマホナオッタ</div>
+</footer>
+
+<div class="bottom-bar">
+  <a href="#book" class="btn-primary">出張修理を予約する</a>
+  <a href="#price" class="btn-outline">料金を確認する</a>
+</div>
+
+<script>
+(function() {
+  var selectedDate = null;
+  var selectedSlot = null;
+  var currentYear, currentMonth;
+
+  var now = new Date();
+  currentYear = now.getFullYear();
+  currentMonth = now.getMonth();
+
+  function isAvailable(y, m, d) {
+    var date = new Date(y, m, d);
+    var dow = date.getDay();
+    var today = new Date();
+    today.setHours(0,0,0,0);
+    if (date < today) return false;
+    return dow === 1 || dow === 2 || dow === 6 || dow === 0;
+  }
+
+  function getSlots(y, m, d) {
+    var dow = new Date(y, m, d).getDay();
+    if (dow === 1 || dow === 2) {
+      return ['19:00 - 21:00', '21:00 - 23:00'];
+    }
+    if (dow === 0 || dow === 6) {
+      return ['8:00 - 10:00', '10:00 - 12:00', '12:00 - 14:00', '14:00 - 16:00', '16:00 - 18:00', '18:00 - 20:00', '20:00 - 22:00', '22:00 - 24:00'];
+    }
+    return [];
+  }
+
+  var dayNames = ['日','月','火','水','木','金','土'];
+
+  function renderCalendar() {
+    var grid = document.getElementById('calGrid');
+    var monthLabel = document.getElementById('calMonth');
+    monthLabel.textContent = currentYear + '年' + (currentMonth + 1) + '月';
+
+    var html = '';
+    for (var i = 0; i < 7; i++) {
+      html += '<div class="cal-dow">' + dayNames[i] + '</div>';
+    }
+
+    var first = new Date(currentYear, currentMonth, 1);
+    var startDow = first.getDay();
+    var daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    var todayStr = new Date().toDateString();
+
+    for (var b = 0; b < startDow; b++) {
+      html += '<div class="cal-day"></div>';
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      var avail = isAvailable(currentYear, currentMonth, d);
+      var isToday = new Date(currentYear, currentMonth, d).toDateString() === todayStr;
+      var isSelected = selectedDate && selectedDate.y === currentYear && selectedDate.m === currentMonth && selectedDate.d === d;
+      var cls = 'cal-day';
+      if (avail) cls += ' available';
+      if (isToday) cls += ' today';
+      if (isSelected) cls += ' selected';
+      html += '<div class="' + cls + '" data-day="' + d + '">' + d + '</div>';
+    }
+
+    grid.innerHTML = html;
+
+    grid.querySelectorAll('.cal-day.available').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var day = parseInt(this.dataset.day);
+        selectedDate = { y: currentYear, m: currentMonth, d: day };
+        selectedSlot = null;
+        renderCalendar();
+        renderSlots();
+        updateInfo();
+      });
+    });
+  }
+
+  function renderSlots() {
+    var area = document.getElementById('slotsArea');
+    var label = document.getElementById('slotsLabel');
+    var grid = document.getElementById('slotsGrid');
+
+    if (!selectedDate) {
+      area.style.display = 'none';
+      return;
+    }
+
+    var slots = getSlots(selectedDate.y, selectedDate.m, selectedDate.d);
+    if (slots.length === 0) {
+      area.style.display = 'none';
+      return;
+    }
+
+    var dow = new Date(selectedDate.y, selectedDate.m, selectedDate.d).getDay();
+    var dateStr = (selectedDate.m + 1) + '/' + selectedDate.d + '（' + dayNames[dow] + '）';
+    label.textContent = dateStr + ' の時間枠を選択';
+
+    var html = '';
+    slots.forEach(function(s) {
+      var sel = selectedSlot === s ? ' selected' : '';
+      html += '<button type="button" class="slot-btn' + sel + '" data-slot="' + s + '">' + s + '</button>';
+    });
+    grid.innerHTML = html;
+    area.style.display = 'block';
+
+    grid.querySelectorAll('.slot-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        selectedSlot = this.dataset.slot;
+        renderSlots();
+        updateInfo();
+      });
+    });
+  }
+
+  function updateInfo() {
+    var info = document.getElementById('selectedInfo');
+    var btn = document.getElementById('submitBtn');
+
+    if (selectedDate && selectedSlot) {
+      var dow = new Date(selectedDate.y, selectedDate.m, selectedDate.d).getDay();
+      var dateStr = selectedDate.y + '年' + (selectedDate.m + 1) + '月' + selectedDate.d + '日（' + dayNames[dow] + '）';
+      info.innerHTML = '選択中：<strong>' + dateStr + ' ' + selectedSlot + '</strong>';
+      info.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = '予約内容を送信する';
+    } else if (selectedDate) {
+      info.innerHTML = '時間枠を選択してください';
+      info.style.display = 'block';
+      btn.disabled = true;
+      btn.textContent = '時間枠を選んでください';
+    } else {
+      info.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = '日時を選んでから予約する';
+    }
+  }
+
+  document.getElementById('calPrev').addEventListener('click', function() {
+    currentMonth--;
+    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    renderCalendar();
+  });
+  document.getElementById('calNext').addEventListener('click', function() {
+    currentMonth++;
+    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    renderCalendar();
+  });
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!selectedDate || !selectedSlot) return;
+    this.style.display = 'none';
+    document.getElementById('slotsArea').style.display = 'none';
+    document.getElementById('calGrid').parentElement.previousElementSibling.style.display = 'none';
+    document.getElementById('formResult').style.display = 'block';
+  });
+
+  renderCalendar();
+  updateInfo();
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(q) {
+    q.addEventListener('click', function() {
+      var item = this.parentElement;
+      var a = item.querySelector('.faq-a');
+      var inner = a.querySelector('.faq-a-inner');
+      if (item.classList.contains('open')) {
+        a.style.maxHeight = '0';
+        item.classList.remove('open');
+      } else {
+        document.querySelectorAll('.faq-item.open').forEach(function(o) {
+          o.querySelector('.faq-a').style.maxHeight = '0';
+          o.classList.remove('open');
+        });
+        a.style.maxHeight = inner.scrollHeight + 'px';
+        item.classList.add('open');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
