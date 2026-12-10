@@ -154,7 +154,13 @@ section { padding: 64px 0; }
 .area-base-addr { font-size: 1.2rem; font-weight: 900; }
 .area-info { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; }
 .area-info h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
-.area-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.area-zone { margin-top: 20px; }
+.area-zone-label { text-align: center; margin-bottom: 10px; }
+.area-zone-time {
+  display: inline-block; background: var(--primary); color: #fff;
+  padding: 4px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: 700;
+}
+.area-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .area-tags span { background: var(--primary-light); color: var(--primary); padding: 6px 14px; border-radius: 100px; font-size: 0.85rem; font-weight: 500; }
 
 .night-highlight {
@@ -434,25 +440,38 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
     <div class="area-info">
       <h3>三鷹・武蔵野・西東京エリアを中心に出張</h3>
       <p style="color: var(--text-muted); font-size: 0.9rem;">出張費は無料です。下記エリア以外もお気軽にご相談ください。</p>
-      <div class="area-tags">
-        <span>三鷹市</span>
-        <span>武蔵野市</span>
-        <span>西東京市</span>
-        <span>小金井市</span>
-        <span>杉並区</span>
-        <span>調布市</span>
-        <span>小平市</span>
-        <span>練馬区</span>
-        <span>中野区</span>
-        <span>狛江市</span>
-        <span>府中市</span>
-        <span>国分寺市</span>
-        <span>世田谷区</span>
-        <span>東久留米市</span>
-        <span>立川市</span>
-        <span>国立市</span>
-        <span>東村山市</span>
-        <span>清瀬市</span>
+      <div class="area-zone">
+        <div class="area-zone-label"><span class="area-zone-time">〜15分</span></div>
+        <div class="area-tags">
+          <span>三鷹市</span>
+          <span>武蔵野市</span>
+          <span>西東京市</span>
+          <span>小金井市</span>
+          <span>杉並区</span>
+        </div>
+      </div>
+      <div class="area-zone">
+        <div class="area-zone-label"><span class="area-zone-time">〜25分</span></div>
+        <div class="area-tags">
+          <span>調布市</span>
+          <span>小平市</span>
+          <span>練馬区</span>
+          <span>中野区</span>
+          <span>狛江市</span>
+          <span>府中市</span>
+          <span>国分寺市</span>
+        </div>
+      </div>
+      <div class="area-zone">
+        <div class="area-zone-label"><span class="area-zone-time">〜40分</span></div>
+        <div class="area-tags">
+          <span>世田谷区</span>
+          <span>東久留米市</span>
+          <span>立川市</span>
+          <span>国立市</span>
+          <span>東村山市</span>
+          <span>清瀬市</span>
+        </div>
       </div>
     </div>
   </div>
