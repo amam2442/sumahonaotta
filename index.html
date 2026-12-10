@@ -790,13 +790,49 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
     renderCalendar();
   });
 
+  var FORMSPREE_ID = 'mwlbvjar';
+
   document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
     if (!selectedDate || !selectedSlot) return;
-    this.style.display = 'none';
-    document.getElementById('slotsArea').style.display = 'none';
-    document.getElementById('calGrid').parentElement.previousElementSibling.style.display = 'none';
-    document.getElementById('formResult').style.display = 'block';
+    var form = this;
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '送信中...';
+
+    var dow = new Date(selectedDate.y, selectedDate.m, selectedDate.d).getDay();
+    var dateStr = selectedDate.y + '年' + (selectedDate.m + 1) + '月' + selectedDate.d + '日（' + dayNames[dow] + '）';
+
+    var data = {
+      '希望日時': dateStr + ' ' + selectedSlot,
+      'お名前': document.getElementById('fname').value,
+      '電話番号': document.getElementById('phone').value,
+      'メール': document.getElementById('email').value,
+      '端末': document.getElementById('device').value,
+      '修理内容': document.getElementById('repair').value,
+      '住所': document.getElementById('address').value,
+      '支払い方法': document.getElementById('payment').value,
+      '備考': document.getElementById('notes').value
+    };
+
+    fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(res) {
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('slotsArea').style.display = 'none';
+        document.getElementById('selectedInfo').style.display = 'none';
+        document.getElementById('formResult').style.display = 'block';
+      } else {
+        btn.disabled = false;
+        btn.textContent = '送信に失敗しました。もう一度お試しください';
+      }
+    }).catch(function() {
+      btn.disabled = false;
+      btn.textContent = '送信に失敗しました。もう一度お試しください';
+    });
   });
 
   renderCalendar();
