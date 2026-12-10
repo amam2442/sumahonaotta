@@ -648,9 +648,10 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
   function isAvailable(y, m, d) {
     var date = new Date(y, m, d);
     var dow = date.getDay();
-    var today = new Date();
-    today.setHours(0,0,0,0);
-    if (date < today) return false;
+    var minDate = new Date();
+    minDate.setHours(0,0,0,0);
+    minDate.setDate(minDate.getDate() + 2);
+    if (date < minDate) return false;
     return dow === 1 || dow === 2 || dow === 6 || dow === 0;
   }
 
