@@ -85,6 +85,15 @@ nav a:hover { color: var(--primary); }
 .hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 520px; margin: 0 auto 28px; }
 .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
 .hero-badges span { background: var(--bg-card); border: 1px solid var(--border); padding: 6px 16px; border-radius: 100px; font-size: 0.85rem; font-weight: 700; color: var(--primary); }
+.hero-sub-location { font-size: 1.05rem; color: var(--text-muted); max-width: 520px; margin: 0 auto 20px; }
+.hero-night-banner {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, #1e1b4b, #312e81); color: #e0e7ff;
+  padding: 12px 24px; border-radius: 100px; font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+.night-icon { font-size: 1.3rem; }
+.hero-night-banner strong { color: #fff; }
 .hero-cta {
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--primary); color: #fff; padding: 16px 36px; border-radius: 12px;
@@ -135,11 +144,29 @@ section { padding: 64px 0; }
 .flow-step h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; margin-top: 4px; }
 .flow-step p { font-size: 0.85rem; color: var(--text-muted); }
 
+.area-base {
+  display: flex; align-items: center; gap: 16px; justify-content: center;
+  background: var(--primary); color: #fff; border-radius: var(--radius);
+  padding: 20px 28px; max-width: 400px; margin: 0 auto 24px;
+}
+.area-base-pin { font-size: 2rem; }
+.area-base-label { font-size: 0.8rem; font-weight: 500; opacity: 0.8; }
+.area-base-addr { font-size: 1.2rem; font-weight: 900; }
 .area-info { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; }
 .area-info h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
 .area-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
 .area-tags span { background: var(--primary-light); color: var(--primary); padding: 6px 14px; border-radius: 100px; font-size: 0.85rem; font-weight: 500; }
 
+.night-highlight {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: linear-gradient(135deg, #1e1b4b, #312e81); color: #e0e7ff;
+  border-radius: var(--radius); padding: 24px 28px; max-width: 600px; margin: 0 auto 28px;
+  text-align: left;
+}
+.night-highlight-icon { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+.night-highlight-title { font-size: 1.1rem; font-weight: 900; color: #fff; margin-bottom: 4px; }
+.night-highlight-desc { font-size: 0.9rem; line-height: 1.6; }
+.night-highlight-desc strong { color: var(--accent); }
 .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 600px; margin: 0 auto; }
 @media (max-width: 500px) { .hours-grid { grid-template-columns: 1fr; } }
 .hours-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; text-align: center; }
@@ -245,12 +272,16 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
 
 <section class="hero">
   <div class="container">
-    <h1>あなたの街まで、<br><em>修理に行きます。</em></h1>
-    <p>三鷹市を拠点にしたiPhone出張修理専門店。ご自宅やお近くまでお伺いし、その場で修理いたします。</p>
+    <h1><em>三鷹</em>から出張、<br>あなたの街で<em>即日修理。</em></h1>
+    <p class="hero-sub-location">三鷹市上連雀を拠点に、周辺40分圏内へ出張いたします。</p>
+    <div class="hero-night-banner">
+      <span class="night-icon">🌙</span>
+      <span><strong>夜間修理OK</strong> — 月火は23時まで、土日は24時まで対応</span>
+    </div>
     <div class="hero-badges">
       <span>出張費無料</span>
       <span>即日修理</span>
-      <span>月火の夜・土日対応</span>
+      <span>夜間対応</span>
       <span>データそのまま</span>
     </div>
     <a href="#book" class="hero-cta">出張修理を予約する →</a>
@@ -262,6 +293,10 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
       <div class="trust-item">
         <div class="num">1ヶ月</div>
         <div class="label">修理保証</div>
+      </div>
+      <div class="trust-item">
+        <div class="num">〜23時</div>
+        <div class="label">夜間対応</div>
       </div>
     </div>
   </div>
@@ -389,8 +424,15 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
   <div class="container">
     <div class="section-label">Area</div>
     <h2 class="section-title">対応エリア</h2>
+    <div class="area-base">
+      <div class="area-base-pin">📍</div>
+      <div>
+        <div class="area-base-label">拠点</div>
+        <div class="area-base-addr">三鷹市上連雀 3-10-11</div>
+      </div>
+    </div>
     <div class="area-info">
-      <h3>三鷹市上連雀を拠点に約40分圏内</h3>
+      <h3>拠点から約40分圏内へ出張</h3>
       <p style="color: var(--text-muted); font-size: 0.9rem;">出張費は無料です。下記エリア以外もお気軽にご相談ください。</p>
       <div class="area-tags">
         <span>三鷹市</span>
@@ -412,11 +454,18 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
   <div class="container">
     <div class="section-label">Hours</div>
     <h2 class="section-title">対応時間</h2>
+    <div class="night-highlight">
+      <span class="night-highlight-icon">🌙</span>
+      <div>
+        <div class="night-highlight-title">仕事終わりでも間に合います</div>
+        <div class="night-highlight-desc">月曜・火曜は<strong>23時まで</strong>、土日は<strong>深夜24時まで</strong>対応。日中に時間が取れない方もご利用いただけます。</div>
+      </div>
+    </div>
     <div class="hours-grid">
       <div class="hours-card">
         <div class="day">月曜・火曜</div>
         <div class="time">19:00 – 23:00</div>
-        <div class="note">お仕事帰りの夜間に対応</div>
+        <div class="note">夜間専門で対応</div>
       </div>
       <div class="hours-card">
         <div class="day">土曜・日曜</div>
