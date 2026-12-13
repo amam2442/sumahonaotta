@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>スマホ修理ナオッタ｜三鷹・西東京の出張iPhone修理</title>
+<title>スマホ修理ナオッタ｜三鷹・武蔵野・西東京の出張iPhone修理【出張費無料】</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="東京多摩エリアの出張iPhone修理専門店スマホ修理ナオッタ。フロントパネル交換・バッテリー交換を出張費無料でお伺い。月火夜間・土日対応。">
-<meta name="keywords" content="iPhone修理,出張修理,画面割れ,バッテリー交換,フロントパネル交換,三鷹,武蔵野,西東京,多摩,スマホ修理,即日修理,夜間対応">
-<meta property="og:title" content="スマホ修理ナオッタ｜東京多摩エリアの出張iPhone修理">
-<meta property="og:description" content="フロントパネル交換・バッテリー交換を出張費無料でお伺い。月火は23時まで、土日は24時まで対応。">
+<meta name="description" content="三鷹・武蔵野・西東京・多摩エリアの出張iPhone修理専門店スマホ修理ナオッタ。画面割れ・フロントパネル交換・バッテリー交換を出張費無料でご自宅まで。月火夜間23時まで・土日24時まで対応。">
+<meta name="keywords" content="iPhone修理,出張修理,画面割れ,バッテリー交換,フロントパネル交換,三鷹,三鷹市,武蔵野,武蔵野市,西東京,西東京市,小金井,調布,小平,多摩,スマホ修理,即日修理,夜間対応,出張費無料,スマホ修理ナオッタ,iPhone画面修理,iPhone出張修理,三鷹iPhone修理,武蔵野iPhone修理">
+<meta property="og:title" content="スマホ修理ナオッタ｜三鷹・武蔵野・西東京の出張iPhone修理">
+<meta property="og:description" content="三鷹・武蔵野・西東京エリアのiPhone出張修理。画面割れ・バッテリー交換を出張費無料でご自宅まで。月火は23時まで、土日は24時まで対応。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sumahonaotta.com">
 <meta property="og:locale" content="ja_JP">
@@ -269,6 +269,46 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
 .cal-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 0.75rem; color: var(--text-muted); align-items: center; }
 .cal-legend-dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; margin-right: 4px; vertical-align: middle; }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.1.0/dist/email.min.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "スマホ修理ナオッタ",
+  "description": "三鷹・武蔵野・西東京エリアの出張iPhone修理専門店。フロントパネル交換・バッテリー交換を出張費無料でご自宅まで。",
+  "url": "https://sumahonaotta.com",
+  "areaServed": [
+    {"@type": "City", "name": "三鷹市"},
+    {"@type": "City", "name": "武蔵野市"},
+    {"@type": "City", "name": "西東京市"},
+    {"@type": "City", "name": "小金井市"},
+    {"@type": "City", "name": "調布市"},
+    {"@type": "City", "name": "小平市"},
+    {"@type": "City", "name": "府中市"},
+    {"@type": "City", "name": "国分寺市"},
+    {"@type": "City", "name": "立川市"},
+    {"@type": "City", "name": "杉並区"},
+    {"@type": "City", "name": "練馬区"},
+    {"@type": "City", "name": "世田谷区"}
+  ],
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "19:00", "closes": "23:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "19:00", "closes": "23:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "23:59"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "23:59"}
+  ],
+  "priceRange": "¥6,000〜¥17,000",
+  "paymentAccepted": "現金, PayPay",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "iPhone修理メニュー",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "フロントパネル交換"}, "priceRange": "¥7,000〜¥17,000"},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "バッテリー交換"}, "priceRange": "¥6,000〜¥10,000"}
+    ]
+  }
+}
+</script>
 </head>
 <body>
 
@@ -868,6 +908,7 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
   });
 
   var FORMSPREE_ID = 'mwlbvjar';
+  emailjs.init('xNlS8O_EQsfxNLKOj');
 
   document.getElementById('bookingForm').addEventListener('submit', function(e) {
     e.preventDefault();
@@ -905,6 +946,17 @@ footer .copy { font-size: 0.75rem; color: var(--text-muted); }
         document.getElementById('resultSummary').textContent = data['希望日時'] + ' / ' + data['端末'] + ' / ' + data['修理内容'];
         result.style.display = 'block';
         result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        var customerEmail = document.getElementById('email').value;
+        if (customerEmail) {
+          emailjs.send('service_dw04x29', 'template_shh2wp7', {
+            name: data['お名前'],
+            email: customerEmail,
+            datetime: data['希望日時'],
+            device: data['端末'],
+            repair: data['修理内容'],
+            address: data['住所']
+          });
+        }
       } else {
         btn.disabled = false;
         btn.textContent = '送信に失敗しました。もう一度お試しください';
